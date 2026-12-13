@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LILIPA — Interior &amp; Maintenance | Let’s decorate, let’s take care</title>
+  <meta name="description" content="Interior & maintenance solutions by BUET engineers. We create beautiful, functional and well-maintained spaces with care. Services: interior decoration, repair & maintenance for homes and offices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F9F8F5',
+            ivory: '#F2EFE9',
+            navy: {
+              DEFAULT: '#0F3366',
+              dark: '#092042',
+              light: '#1C4B8E',
+            },
+            gold: {
+              DEFAULT: '#D4A22A',
+              light: '#E6BC4E',
+              dark: '#A87D16',
+            },
+            slateink: '#5B677A',
+            linegray: '#E4E0D8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 51, 102, 0.08)',
+            card: '0 18px 40px -16px rgba(9, 32, 66, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F9F8F5;
+      color: #0F3366;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #D4A22A, transparent);
+    }
+    .portfolio-item {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .portfolio-item.is-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-navy-dark">
+
+  <!-- Reusable SVG Brand Emblem Template (Fallback if lilipa.png isn't uploaded yet) -->
+  <svg id="lilipa-emblem-template" class="hidden" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="130" cy="130" r="122" fill="#FFFFFF" stroke="#0F3366" stroke-width="5" />
+    <circle cx="130" cy="130" r="115" stroke="#D4A22A" stroke-width="2" />
+    <!-- Left House: Interior -->
+    <path d="M52 94L92 58L130 92V146H52V94Z" stroke="#0F3366" stroke-width="5.5" stroke-linejoin="round" />
+    <line x1="92" y1="60" x2="92" y2="86" stroke="#0F3366" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M80 86H104L100 94H84L80 86Z" fill="#0F3366" />
+    <polygon points="86,94 98,94 114,124 70,124" fill="#F4E3B2" fill-opacity="0.75" />
+    <circle cx="92" cy="98" r="4" fill="#D4A22A" />
+    <rect x="72" y="125" width="40" height="16" rx="5" fill="#0F3366" />
+    <rect x="66" y="131" width="7" height="10" rx="2.5" fill="#0F3366" />
+    <rect x="111" y="131" width="7" height="10" rx="2.5" fill="#0F3366" />
+    <!-- Right House: Maintenance -->
+    <path d="M130 92L168 58L208 94V146H130V92Z" stroke="#0F3366" stroke-width="5.5" stroke-linejoin="round" />
+    <circle cx="169" cy="113" r="21" fill="#C9CFD8" />
+    <circle cx="169" cy="113" r="9" fill="#FFFFFF" />
+    <g stroke="#0F3366" stroke-width="4.5" stroke-linecap="round">
+      <line x1="150" y1="95" x2="188" y2="133" />
+      <circle cx="148" cy="93" r="5" fill="#FFFFFF" stroke="#0F3366" stroke-width="3.5" />
+      <circle cx="190" cy="135" r="5" fill="#FFFFFF" stroke="#0F3366" stroke-width="3.5" />
+    </g>
+    <g transform="rotate(-42 169 114)">
+      <rect x="165" y="102" width="8" height="24" rx="2" fill="#E6BC4E" stroke="#A87D16" stroke-width="1.5" />
+      <rect x="164" y="124" width="10" height="14" rx="3" fill="#D4A22A" stroke="#A87D16" stroke-width="1.5" />
+    </g>
+    <!-- Wordmark & Tagline -->
+    <text x="130" y="177" text-anchor="middle" fill="#0F3366" font-family="Georgia, serif" font-weight="700" font-size="31" letter-spacing="6">LILIPA</text>
+    <line x1="66" y1="186" x2="194" y2="186" stroke="#D4A22A" stroke-width="2.5" stroke-linecap="round" />
+    <text x="130" y="203" text-anchor="middle" fill="#3B495E" font-family="sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.4">INTERIOR &amp; MAINTENANCE</text>
+    <text x="130" y="223" text-anchor="middle" fill="#3B495E" font-family="Georgia, serif" font-style="italic" font-size="11.5">“Let’s decorate, let’s take care”</text>
+  </svg>
+
+  <!-- Navigation -->
+  <header id="navbar" class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-linegray transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group" aria-label="Lilipa Interior & Maintenance Home">
+          <div class="w-12 h-12 rounded-full overflow-hidden bg-white border border-gold/50 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <img src="lilipa.png" alt="Lilipa Interior & Maintenance Logo" class="w-full h-full object-contain p-0.5 js-brand-logo" />
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] text-navy">LILIPA</span>
+            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-slateink">Interior &amp; Maintenance</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-navy/85">
+          <a href="#about" class="hover:text-gold-dark transition-colors">About</a>
+          <a href="#services" class="hover:text-gold-dark transition-colors">Services</a>
+          <a href="#portfolio" class="hover:text-gold-dark transition-colors">Portfolio</a>
+          <a href="#why-lilipa" class="hover:text-gold-dark transition-colors">Why Lilipa</a>
+          <a href="#testimonials" class="hover:text-gold-dark transition-colors">Reviews</a>
+          <a href="https://www.facebook.com/profile.php?id=61596765895860" target="_blank" rel="noopener noreferrer" aria-label="Lilipa Interior & Maintenance on Facebook" class="inline-flex items-center gap-1.5 text-navy/80 hover:text-gold-dark transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#quote" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-navy text-cream text-sm font-semibold hover:bg-navy-light transition-colors shadow-sm">
+            Request Quote
+          </a>
+          <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-linegray text-navy hover:bg-ivory" aria-label="Open menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-linegray px-4 pt-2 pb-5 space-y-2 text-sm font-medium text-navy">
+      <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-ivory">About</a>
+      <a href="#services" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-ivory">Services</a>
+      <a href="#portfolio" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-ivory">Portfolio</a>
+      <a href="#why-lilipa" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-ivory">Why Lilipa</a>
+      <a href="#testimonials" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-ivory">Reviews</a>
+      <a href="https://www.facebook.com/profile.php?id=61596765895860" target="_blank" rel="noopener noreferrer" class="mobile-nav-link flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-ivory">
+        <svg class="w-4 h-4 fill-current text-navy" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+        </svg>
+        <span>Facebook Page</span>
+      </a>
+      <a href="#quote" class="mobile-nav-link block mt-2 text-center py-2.5 px-4 rounded-full bg-navy text-cream font-semibold">Request Quote</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ivory border border-gold/40 text-xs font-semibold tracking-wider uppercase text-navy">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              <span>Interior &amp; maintenance solutions by BUET engineers</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-[1.08] tracking-tight">
+              We create beautiful, functional and well-maintained spaces with care.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slateink max-w-2xl leading-relaxed">
+              <strong class="font-semibold text-navy">Services: interior decoration, repair &amp; maintenance for homes and offices.</strong> Engineered by BUET graduates to pair refined living and working aesthetics with dependable technical upkeep.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#quote" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-navy text-cream font-semibold text-sm hover:bg-navy-light transition-all shadow-soft">
+                Book a Site Visit
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-navy border border-linegray font-semibold text-sm hover:border-gold transition-colors">
+                Explore Services
+              </a>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="pt-6 border-t border-linegray grid grid-cols-3 gap-4 max-w-xl">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">BUET</p>
+                <p class="text-xs text-slateink mt-0.5">Engineering-led execution</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">Homes &amp; Offices</p>
+                <p class="text-xs text-slateink mt-0.5">Design, repair &amp; upkeep</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">On-Time</p>
+                <p class="text-xs text-slateink mt-0.5">Transparent scope &amp; care</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Showcase with Official Logo & Split Craft -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-white rounded-3xl p-5 sm:p-6 border border-linegray shadow-card">
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-ivory">
+                  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Warm modern living room interior decoration for homes and offices" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy/90 text-cream text-[11px] font-semibold tracking-wide">
+                    Interior Decoration
+                  </span>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-ivory">
+                  <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Precision home and office repair and maintenance work" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-gold text-navy-dark text-[11px] font-semibold tracking-wide">
+                    Repair &amp; Maintenance
+                  </span>
+                </div>
+              </div>
+
+              <!-- Brand Emblem Callout Card -->
+              <div class="mt-4 p-4 rounded-2xl bg-cream border border-gold/30 flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-full bg-white border border-gold/50 p-1 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
+                  <img src="lilipa.png" alt="LILIPA Interior & Maintenance Emblem" class="w-full h-full object-contain js-brand-logo" />
+                </div>
+                <div class="min-w-0">
+                  <p class="font-serif italic text-lg font-semibold text-navy leading-snug">“Let’s decorate, let’s take care”</p>
+                  <p class="text-xs text-slateink mt-0.5">Interior &amp; maintenance solutions by BUET engineers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 lg:py-24 bg-ivory/70 border-y border-linegray">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden shadow-card border border-linegray aspect-[4/3] bg-white">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" alt="Thoughtfully styled home and office interior space" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">About Lilipa</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight">
+              Engineering discipline meets warm, livable spaces.
+            </h2>
+            <p class="text-slateink text-base leading-relaxed">
+              <strong>Lilipa Interior &amp; Maintenance</strong> brings together interior decoration, repair, and maintenance for homes and offices under one roof. Led by <strong>BUET engineers</strong>, every project is planned with structural care, practical space flow, durable materials, and clean finishes.
+            </p>
+            <p class="text-slateink text-base leading-relaxed">
+              Whether you are styling a residence, setting up a productive office, or keeping an existing property running smoothly, our guiding promise stays simple: <em>“Let’s decorate, let’s take care.”</em>
+            </p>
+            <div class="pt-2 flex flex-wrap gap-6 text-sm font-semibold text-navy">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                <span>BUET-led technical supervision</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                <span>Tailored for homes &amp; offices</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                <span>Single-team accountability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services: Interior Decoration & Repair/Maintenance -->
+    <section id="services" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Our Services</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy">
+            Interior decoration, repair &amp; maintenance for homes and offices
+          </h2>
+          <p class="text-slateink text-sm sm:text-base">
+            We create beautiful, functional and well-maintained spaces with care—from full room makeovers to reliable everyday repairs.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Pillar 1: Interior Decoration -->
+          <div class="bg-white rounded-3xl p-7 sm:p-9 border border-linegray shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-navy/10 text-navy">
+                  01 · Interior Decoration
+                </span>
+                <div class="w-11 h-11 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center text-navy">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-3">
+                Thoughtful Spaces for Living &amp; Work
+              </h3>
+              <p class="text-slateink text-sm sm:text-base mb-6">
+                Functional layouts, balanced lighting, and refined finishes designed around how people actually live and work in homes and offices.
+              </p>
+              <ul class="space-y-3 text-sm text-navy/90">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span><strong>Residential Interior Decoration:</strong> Living rooms, bedrooms, dining spaces, and kitchens crafted for comfort and warmth.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span><strong>Office &amp; Workspace Interiors:</strong> Workstations, meeting rooms, reception areas, and practical storage planning.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span><strong>Lighting, Ceiling &amp; Wall Finishes:</strong> Warm ambient lighting, false ceilings, accent walls, and custom cabinetry.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span><strong>Space Optimization &amp; Styling:</strong> Smart furniture arrangement and cohesive decor that feels calm and inviting.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-linegray">
+              <a href="#quote" data-preset-service="Interior Decoration" class="quote-preset-btn inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold-dark transition-colors">
+                <span>Plan an interior project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Repair & Maintenance -->
+          <div class="bg-white rounded-3xl p-7 sm:p-9 border border-linegray shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/20 text-navy-dark">
+                  02 · Repair &amp; Maintenance
+                </span>
+                <div class="w-11 h-11 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center text-navy">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-3">
+                Dependable Upkeep &amp; Problem Solving
+              </h3>
+              <p class="text-slateink text-sm sm:text-base mb-6">
+                Practical diagnostics and neat repairs for homes and offices so everyday issues are resolved properly—not patched over temporarily.
+              </p>
+              <ul class="space-y-3 text-sm text-navy/90">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-navy shrink-0"></span>
+                  <span><strong>Electrical &amp; Lighting Care:</strong> Switches, fixtures, wiring checks, distribution panels, and power point repairs.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-navy shrink-0"></span>
+                  <span><strong>Plumbing &amp; Sanitary Fixes:</strong> Leak detection, fittings, faucets, drainage care, and water line maintenance.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-navy shrink-0"></span>
+                  <span><strong>Dampness, Paint &amp; Woodwork Repair:</strong> Wall damp treatment, repainting, hinges, doors, and cabinet restoration.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-navy shrink-0"></span>
+                  <span><strong>Routine Home &amp; Office AMC:</strong> Scheduled preventive maintenance to keep properties safe, clean, and trouble-free.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t border-linegray">
+              <a href="#quote" data-preset-service="Repair & Maintenance" class="quote-preset-btn inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold-dark transition-colors">
+                <span>Book a repair or maintenance check</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 lg:py-24 bg-ivory/70 border-y border-linegray">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Selected Work</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy">
+              Spaces we’ve decorated &amp; cared for
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-linegray self-start">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy text-cream transition-colors">
+              All Projects
+            </button>
+            <button type="button" data-filter="interior" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-navy hover:bg-ivory transition-colors">
+              Interior Decoration
+            </button>
+            <button type="button" data-filter="maintenance" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-navy hover:bg-ivory transition-colors">
+              Repair &amp; Maintenance
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article data-category="interior" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Warm Home Living & Dining Makeover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Interior · Home</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Warm Apartment Living &amp; Dining</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Custom joinery, layered warm lighting, and calm neutral finishes tailored for family living.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-category="interior" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Modern Office Interior Layout" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Interior · Office</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Focused Executive &amp; Team Office</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Clean acoustic zoning, functional workstations, and glare-free task lighting for daily productivity.</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-category="maintenance" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Electrical & Utility Maintenance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-navy">Maintenance · Home &amp; Office</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Electrical &amp; Utility Reliability</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Safe circuit balancing, fixture upgrades, and preventive checks engineered for long-term peace of mind.</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-category="interior" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="Kitchen & Cabinetry Renovation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Interior · Home</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Practical Kitchen &amp; Storage</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Durable moisture-resistant cabinetry, smart prep zones, and clean ventilation details.</p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-category="maintenance" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80" alt="Wall Treatment & Repainting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-navy">Maintenance · Home &amp; Office</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Damp Remediation &amp; Fresh Finishes</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Addressing root moisture causes before repainting walls and ceilings for a crisp, lasting look.</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-category="maintenance" class="portfolio-item bg-white rounded-2xl overflow-hidden border border-linegray shadow-soft group">
+            <div class="aspect-[4/3] overflow-hidden bg-ivory">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Scheduled Property Upkeep" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-navy">Maintenance · Office</span>
+              <h3 class="font-serif text-xl font-bold text-navy mt-1">Scheduled Office &amp; Facility Care</h3>
+              <p class="text-xs sm:text-sm text-slateink mt-1.5">Timely plumbing, hardware, and fixture maintenance that keeps offices running without disruption.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Lilipa -->
+    <section id="why-lilipa" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Why Lilipa</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy">
+            Built on engineering rigor and genuine care.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-linegray shadow-soft">
+            <span class="inline-block font-serif text-2xl font-bold text-gold-dark mb-2">01</span>
+            <h3 class="font-serif text-xl font-bold text-navy mb-2">BUET Engineers</h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Led by BUET engineers who combine analytical problem-solving, structural awareness, and practical execution.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-linegray shadow-soft">
+            <span class="inline-block font-serif text-2xl font-bold text-gold-dark mb-2">02</span>
+            <h3 class="font-serif text-xl font-bold text-navy mb-2">Homes &amp; Offices</h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Equipped for both cozy residential spaces and busy office environments with clear, honest scope.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-linegray shadow-soft">
+            <span class="inline-block font-serif text-2xl font-bold text-gold-dark mb-2">03</span>
+            <h3 class="font-serif text-xl font-bold text-navy mb-2">Design + Upkeep</h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              The same team that helps decorate your space also understands how to repair and maintain it over time.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-linegray shadow-soft">
+            <span class="inline-block font-serif text-2xl font-bold text-gold-dark mb-2">04</span>
+            <h3 class="font-serif text-xl font-bold text-navy mb-2">Clean &amp; Punctual</h3>
+            <p class="text-sm text-slateink leading-relaxed">
+              Respectful site conduct, tidy finishing, and dependable communication from first visit to handover.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 lg:py-24 bg-ivory/70 border-y border-linegray">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Client Notes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy">
+            Trusted by homeowners &amp; office teams
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <blockquote class="bg-white p-7 rounded-2xl border border-linegray shadow-soft flex flex-col justify-between">
+            <p class="font-serif italic text-xl text-navy leading-relaxed">
+              “They turned our apartment living and dining area into a bright, calm space while fixing long-standing electrical and dampness issues properly.”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-linegray">
+              <p class="text-sm font-bold text-navy">Farhana Rahman</p>
+              <p class="text-xs text-slateink">Homeowner · Uttara, Dhaka</p>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-white p-7 rounded-2xl border border-linegray shadow-soft flex flex-col justify-between">
+            <p class="font-serif italic text-xl text-navy leading-relaxed">
+              “Having BUET engineers oversee both our office layout and routine maintenance saved us from patchwork fixes and kept work on schedule.”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-linegray">
+              <p class="text-sm font-bold text-navy">Tanvir Ahmed</p>
+              <p class="text-xs text-slateink">Operations Lead · Banani Office</p>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-white p-7 rounded-2xl border border-linegray shadow-soft flex flex-col justify-between">
+            <p class="font-serif italic text-xl text-navy leading-relaxed">
+              “Polite, practical, and attentive to small details. They truly live up to ‘Let’s decorate, let’s take care.’”
+            </p>
+            <footer class="mt-6 pt-4 border-t border-linegray">
+              <p class="text-sm font-bold text-navy">Nadia Islam</p>
+              <p class="text-xs text-slateink">Residence &amp; Studio Client · Dhaka</p>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote / Booking Form + Direct Contact -->
+    <section id="quote" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Contact Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Get In Touch</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight">
+                Request a quote or site inspection
+              </h2>
+              <p class="text-slateink text-sm sm:text-base leading-relaxed">
+                Interior &amp; maintenance solutions by BUET engineers. Tell us about your home or office—we’ll help you plan the right next step.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-linegray shadow-soft space-y-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slateink">Phone &amp; WhatsApp</p>
+                <a href="tel:+8801728266444" class="mt-1 inline-block text-lg font-bold text-navy hover:text-gold-dark transition-colors">
+                  +880 1728-266444
+                </a>
+                <p class="text-xs text-slateink mt-0.5">
+                  <a href="https://wa.me/8801728266444" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy">Chat directly on WhatsApp</a>
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-linegray">
+                <p class="text-xs font-bold uppercase tracking-wider text-slateink">Email</p>
+                <a href="mailto:lilipainterior@gmail.com" class="mt-1 inline-block text-base font-bold text-navy hover:text-gold-dark transition-colors">
+                  lilipainterior@gmail.com
+                </a>
+              </div>
+
+              <div class="pt-4 border-t border-linegray">
+                <p class="text-xs font-bold uppercase tracking-wider text-slateink">Facebook</p>
+                <a href="https://www.facebook.com/profile.php?id=61596765895860" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-gold-dark transition-colors">
+                  <svg class="w-4 h-4 fill-current text-navy" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                  </svg>
+                  <span>Lilipa Interior &amp; Maintenance on Facebook</span>
+                </a>
+              </div>
+
+              <div class="pt-4 border-t border-linegray">
+                <p class="text-xs font-bold uppercase tracking-wider text-slateink">Service Area</p>
+                <p class="mt-1 text-sm font-semibold text-navy">Dhaka &amp; Surrounding Areas (Homes &amp; Offices)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-6 sm:p-9 border border-linegray shadow-card">
+              <form id="quote-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Your Name *</label>
+                    <input id="client-name" name="name" type="text" required placeholder="e.g., Karim Mahmud" class="w-full px-4 py-3 rounded-xl bg-cream border border-linegray text-sm text-navy placeholder:text-slateink/60 focus:outline-none focus:border-navy" />
+                  </div>
+                  <div>
+                    <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Phone / WhatsApp *</label>
+                    <input id="client-phone" name="phone" type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-3 rounded-xl bg-cream border border-linegray text-sm text-navy placeholder:text-slateink/60 focus:outline-none focus:border-navy" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="space-type" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Space Type</label>
+                    <select id="space-type" name="space_type" class="w-full px-4 py-3 rounded-xl bg-cream border border-linegray text-sm text-navy focus:outline-none focus:border-navy">
+                      <option value="Home / Residence">Home / Residence</option>
+                      <option value="Office / Commercial">Office / Commercial</option>
+                      <option value="Both Home & Office">Both Home &amp; Office</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="service-needed" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Service Needed</label>
+                    <select id="service-needed" name="service" class="w-full px-4 py-3 rounded-xl bg-cream border border-linegray text-sm text-navy focus:outline-none focus:border-navy">
+                      <option value="Interior Decoration">Interior Decoration</option>
+                      <option value="Repair & Maintenance">Repair &amp; Maintenance</option>
+                      <option value="Both Decoration & Maintenance">Both Decoration &amp; Maintenance</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="project-details" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">Project Details &amp; Location *</label>
+                  <textarea id="project-details" name="details" rows="4" required placeholder="Share your location, room/office size, decoration ideas, or repair/maintenance needs..." class="w-full px-4 py-3 rounded-xl bg-cream border border-linegray text-sm text-navy placeholder:text-slateink/60 focus:outline-none focus:border-navy"></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button type="submit" class="flex-1 inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-navy text-cream text-sm font-semibold hover:bg-navy-light transition-colors shadow-sm">
+                    Submit Inquiry
+                  </button>
+                  <button id="whatsapp-send-btn" type="button" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-gold text-navy-dark text-sm font-semibold hover:bg-gold-light transition-colors">
+                    Send via WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-dark text-cream pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-white p-1 border border-gold/60 shrink-0 flex items-center justify-center overflow-hidden">
+              <img src="lilipa.png" alt="Lilipa Interior & Maintenance Logo" class="w-full h-full object-contain js-brand-logo" />
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold tracking-[0.14em] text-white">LILIPA</p>
+              <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-gold-light">Interior &amp; Maintenance</p>
+            </div>
+          </div>
+          <p class="font-serif italic text-lg text-gold-light">“Let’s decorate, let’s take care”</p>
+          <p class="text-sm text-cream/80 leading-relaxed max-w-md">
+            Interior &amp; maintenance solutions by BUET engineers. We create beautiful, functional and well-maintained spaces with care—interior decoration, repair &amp; maintenance for homes and offices.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Navigation</p>
+          <ul class="space-y-2 text-sm text-cream/80">
+            <li><a href="#about" class="hover:text-gold-light transition-colors">About Lilipa</a></li>
+            <li><a href="#services" class="hover:text-gold-light transition-colors">Interior &amp; Maintenance</a></li>
+            <li><a href="#portfolio" class="hover:text-gold-light transition-colors">Portfolio</a></li>
+            <li><a href="#why-lilipa" class="hover:text-gold-light transition-colors">Why Choose Us</a></li>
+            <li><a href="#quote" class="hover:text-gold-light transition-colors">Request Quote</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Connect With Us</p>
+          <div class="space-y-2.5 text-sm text-cream/85">
+            <p>
+              <span class="text-cream/60">Phone / WhatsApp:</span>
+              <a href="tel:+8801728266444" class="ml-1.5 font-semibold text-white hover:text-gold-light">+880 1728-266444</a>
+            </p>
+            <p>
+              <span class="text-cream/60">Email:</span>
+              <a href="mailto:lilipainterior@gmail.com" class="ml-1.5 font-semibold text-white hover:text-gold-light">lilipainterior@gmail.com</a>
+            </p>
+            <div class="pt-2">
+              <a href="https://www.facebook.com/profile.php?id=61596765895860" target="_blank" rel="noopener noreferrer" aria-label="Lilipa Interior & Maintenance Facebook Page" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 hover:bg-gold hover:text-navy-dark text-white text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+                <span>Facebook Page</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/65">
+        <p>© <span id="year"></span> Lilipa Interior &amp; Maintenance. All rights reserved.</p>
+        <p>Interior &amp; maintenance solutions by BUET engineers · Homes &amp; Offices</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/8801728266444?text=Assalamu%20Alaikum%20Lilipa%20Interior%20%26%20Maintenance%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-navy text-cream border border-gold/60 shadow-card hover:bg-navy-light transition-all text-xs font-semibold">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    // Current Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Seamless fallback to vector emblem if lilipa.png is not yet present in the folder
+    (function setupLogoFallback() {
+      const templateSvg = document.getElementById('lilipa-emblem-template');
+      if (!templateSvg) return;
+      document.querySelectorAll('.js-brand-logo').forEach((img) => {
+        img.addEventListener('error', function () {
+          const clone = templateSvg.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.classList.remove('hidden');
+          clone.classList.add('w-full', 'h-full');
+          this.replaceWith(clone);
+        }, { once: true });
+      });
+    })();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Portfolio Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-navy', 'text-cream');
+          b.classList.add('text-navy', 'hover:bg-ivory');
+        });
+        btn.classList.remove('text-navy', 'hover:bg-ivory');
+        btn.classList.add('bg-navy', 'text-cream');
+
+        portfolioItems.forEach((item) => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.classList.remove('is-hidden');
+          } else {
+            item.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+
+    // Preset Service Selection from Service Cards
+    const serviceSelect = document.getElementById('service-needed');
+    document.querySelectorAll('.quote-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.getAttribute('data-preset-service');
+        if (preset && serviceSelect) {
+          serviceSelect.value = preset;
+        }
+      });
+    });
+
+    // Quote Form & WhatsApp Builder
+    const quoteForm = document.getElementById('quote-form');
+    const feedbackEl = document.getElementById('form-feedback');
+    const whatsappBtn = document.getElementById('whatsapp-send-btn');
+
+    function buildInquiryMessage() {
+      const name = document.getElementById('client-name').value.trim() || 'Not provided';
+      const phone = document.getElementById('client-phone').value.trim() || 'Not provided';
+      const spaceType = document.getElementById('space-type').value;
+      const service = document.getElementById('service-needed').value;
+      const details = document.getElementById('project-details').value.trim() || 'Not provided';
+
+      return (
+        `Hello Lilipa Interior & Maintenance,\n` +
+        `Name: ${name}\n` +
+        `Phone/WhatsApp: ${phone}\n` +
+        `Space Type: ${spaceType}\n` +
+        `Service Needed: ${service}\n` +
+        `Details: ${details}`
+      );
+    }
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const details = document.getElementById('project-details').value.trim();
+
+      feedbackEl.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+
+      if (!name || !phone || !details) {
+        feedbackEl.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedbackEl.textContent = 'Please fill in your name, phone/WhatsApp number, and project details.';
+        return;
+      }
+
+      feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+      feedbackEl.innerHTML =
+        `Thank you, <strong>${name}</strong>. Your inquiry details are ready. For fastest response, you can also send directly via <a href="https://wa.me/8801728266444?text=${encodeURIComponent(buildInquiryMessage())}" target="_blank" rel="noopener noreferrer" class="underline font-bold">WhatsApp (+880 1728-266444)</a> or email <a href="mailto:lilipainterior@gmail.com" class="underline font-bold">lilipainterior@gmail.com</a>.`;
+    });
+
+    whatsappBtn.addEventListener('click', () => {
+      const url = `https://wa.me/8801728266444?text=${encodeURIComponent(buildInquiryMessage())}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
